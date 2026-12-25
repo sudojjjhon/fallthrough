@@ -1,0 +1,24 @@
+{
+  "providers": {
+    "google": {"base_url": "http://127.0.0.1:0", "key_env": "TEST_GOOGLE_KEY"},
+    "anthropic": {"base_url": "http://127.0.0.1:0", "key_env": "TEST_ANTHROPIC_KEY"},
+    "openai": {"base_url": "http://127.0.0.1:0", "key_env": "TEST_OPENAI_KEY", "token_field": "max_completion_tokens"}
+  },
+  "routes": {
+    "auto": {"strategy": "cheapest"},
+    "fast": {"strategy": "fastest", "models": ["gemini-helium", "gemini-4-hydrogen", "gemini-sulfur"]},
+    "smart": {"strategy": "ordered", "models": ["gemini-boron", "claude-opus-5-6", "gemini-4-carbon"]},
+    "spread": {"strategy": "shuffle", "models": ["gemini-4-neon", "gpt-6.2-sol"]}
+  },
+  "models": [
+    {"id": "gemini-helium", "provider": "google", "context": 1048576, "input": 1.50, "output": 7.50, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-4-hydrogen", "provider": "google", "context": 1048576, "input": 1.50, "output": 7.50, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-4-neon", "provider": "google", "context": 1048576, "input": 3.00, "output": 15.00, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-4-carbon", "provider": "google", "context": 1048576, "input": 4.00, "output": 20.00, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-boron", "provider": "google", "context": 4194304, "input": 6.00, "output": 30.00, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-sulfur", "provider": "google", "context": 2097152, "input": 0.50, "output": 2.50, "supports": ["audio"]},
+    {"id": "claude-haiku-5-5", "provider": "anthropic", "context": 1000000, "input": 0.10, "output": 0.50, "long": {"over": 100000, "input": 0.50, "output": 2.50}, "supports": ["image", "tools"]},
+    {"id": "claude-opus-5-6", "provider": "anthropic", "context": 1000000, "input": 4.00, "output": 20.00, "supports": ["image", "tools"]},
+    {"id": "gpt-6.2-sol", "provider": "openai", "context": 1050000, "input": 2.00, "output": 10.00, "long": {"over": 272000, "input": 4.00, "output": 15.00}, "supports": ["image", "tools"]}
+  ]
+}

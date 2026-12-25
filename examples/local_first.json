@@ -1,0 +1,13 @@
+{
+  "providers": {
+    "ollama": {"base_url": "http://localhost:11434/v1"},
+    "google": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"}
+  },
+  "routes": {
+    "auto": {"strategy": "ordered", "models": ["your-local-model", "gemini-helium"]}
+  },
+  "models": [
+    {"id": "your-local-model", "provider": "ollama", "context": 32768, "input": 0, "output": 0, "supports": []},
+    {"id": "gemini-helium", "provider": "google", "context": 1048576, "input": 1.50, "output": 7.50, "supports": ["image", "audio", "tools"]}
+  ]
+}

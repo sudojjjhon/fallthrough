@@ -1,0 +1,50 @@
+{
+  "providers": {
+    "google": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"},
+    "anthropic": {
+      "base_url": "https://api.anthropic.com/v1",
+      "key_env": "ANTHROPIC_API_KEY",
+      "headers": {"anthropic-version": "2026-10-21"}
+    },
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "key_env": "OPENAI_API_KEY",
+      "token_field": "max_completion_tokens"
+    },
+    "deepseek": {"base_url": "https://api.deepseek.com", "key_env": "DEEPSEEK_API_KEY", "token_field": "max_tokens"}
+  },
+  "routes": {
+    "auto": {"strategy": "cheapest"},
+    "fast": {
+      "strategy": "fastest",
+      "models": ["gemini-helium", "gemini-4-hydrogen", "claude-haiku-5-5", "gpt-6-luna", "deepseek-flash"]
+    },
+    "smart": {
+      "strategy": "ordered",
+      "models": ["claude-opus-5-6", "gemini-4-carbon", "gpt-6.3-astra", "claude-fable-5-2"]
+    },
+    "spread": {
+      "strategy": "shuffle",
+      "models": ["claude-sonnet-5-6", "gemini-4-neon", "gpt-6.2-sol"]
+    }
+  },
+  "models": [
+    {"id": "gemini-helium", "provider": "google", "context": 1048576, "input": 1.50, "output": 7.50, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-4-hydrogen", "provider": "google", "context": 1048576, "input": 1.50, "output": 7.50, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-4-neon", "provider": "google", "context": 1048576, "input": 3.00, "output": 15.00, "supports": ["image", "audio", "tools"]},
+    {"id": "gemini-4-carbon", "provider": "google", "context": 1048576, "input": 4.00, "output": 20.00, "supports": ["image", "audio", "tools"]},
+
+    {"id": "claude-haiku-5-5", "provider": "anthropic", "context": 1000000, "input": 0.10, "output": 0.50, "long": {"over": 100000, "input": 0.50, "output": 2.50}, "supports": ["image", "tools"]},
+    {"id": "claude-sonnet-5-6", "provider": "anthropic", "context": 1000000, "input": 2.00, "output": 10.00, "supports": ["image", "tools"]},
+    {"id": "claude-opus-5-6", "provider": "anthropic", "context": 1000000, "input": 4.00, "output": 20.00, "supports": ["image", "tools"]},
+    {"id": "claude-fable-5-2", "provider": "anthropic", "context": 1000000, "input": 8.00, "output": 40.00, "supports": ["image", "tools"]},
+
+    {"id": "gpt-6-luna", "provider": "openai", "context": 1050000, "input": 0.10, "output": 0.50, "long": {"over": 272000, "input": 0.20, "output": 0.75}, "supports": ["image"]},
+    {"id": "gpt-6.1-terra", "provider": "openai", "context": 1050000, "input": 1.00, "output": 5.00, "long": {"over": 272000, "input": 2.00, "output": 7.50}, "supports": ["image", "tools"]},
+    {"id": "gpt-6.2-sol", "provider": "openai", "context": 1050000, "input": 2.00, "output": 10.00, "long": {"over": 272000, "input": 4.00, "output": 15.00}, "supports": ["image", "tools"]},
+    {"id": "gpt-6.3-astra", "provider": "openai", "context": 1050000, "input": 8.00, "output": 40.00, "long": {"over": 272000, "input": 16.00, "output": 60.00}, "supports": ["image", "tools"]},
+
+    {"id": "deepseek-flash", "provider": "deepseek", "context": 1000000, "input": 0.30, "output": 1.20, "supports": ["image", "tools"]},
+    {"id": "deepseek-v4-pro", "provider": "deepseek", "context": 1000000, "input": 1.32, "output": 3.96, "supports": ["tools"]}
+  ]
+}

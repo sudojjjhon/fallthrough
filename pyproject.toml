@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fallthrough"
+version = "0.1.0"
+description = "Local LLM router with fallback, spend tracking and a daily budget"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["llm", "router", "proxy", "fallback", "openai-compatible"]
+
+[project.scripts]
+fallthrough = "fallthrough.cli:main"
+
+[tool.setuptools]
+packages = ["fallthrough"]
+
+[tool.setuptools.package-data]
+fallthrough = ["models.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
